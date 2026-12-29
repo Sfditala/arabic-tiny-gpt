@@ -1,43 +1,52 @@
-# Arabic Tiny GPT
+<div align="center">
 
-Building a small Arabic language model from scratch in Python, one step at a time: from counting words to a tiny GPT.
+<img src="assets/banner.png" alt="Arabic Tiny GPT: a language model built by hand, from counting words to a tiny GPT" width="100%">
 
-**Status:** steps 1 and 2 of 8 are done. The models so far count words. The neural network comes later in the roadmap.
+<br><br>
 
-[بالعربي](#بالعربي) · [How it works](#how-it-works) · [Run it](#run-it) · [Results](#results) · [Roadmap](#roadmap)
+<img src="https://img.shields.io/badge/Python-3-ffc933?style=for-the-badge&logo=python&logoColor=white&labelColor=1f2b6b" alt="Python 3">
+<img src="https://img.shields.io/badge/dependencies-none-ffc933?style=for-the-badge&labelColor=1f2b6b" alt="No dependencies">
+<img src="https://img.shields.io/badge/roadmap-2_of_8-ff5470?style=for-the-badge&labelColor=1f2b6b" alt="Roadmap: 2 of 8 steps done">
+<img src="https://img.shields.io/badge/language-Arabic-ffc933?style=for-the-badge&labelColor=1f2b6b" alt="Language: Arabic">
+
+<h3>
+
+[The idea](#the-idea) &nbsp;·&nbsp; [Quick start](#quick-start) &nbsp;·&nbsp; [Results](#results) &nbsp;·&nbsp; [Roadmap](#roadmap) &nbsp;·&nbsp; [بالعربي](#بالعربي)
+
+</h3>
+
+</div>
+
+<br>
+
+<p align="center">
+  <img src="assets/demo.gif" alt="Animation of the bigram model choosing one Arabic word at a time, with the probability of each option, until it forms a sentence" width="100%">
+</p>
+
+<p align="center"><i>A real run of <code>bigram.py</code>. The model wrote a sentence that is not in its training text.</i></p>
 
 ## The idea
 
-Large language models do one thing over and over: predict the next token. This project builds that idea by hand, starting with the simplest version that works. Each new step fixes a weakness I can see in the step before it.
+Large language models do one thing over and over: predict the next token. I'm building that idea by hand in Arabic, starting with the simplest version that works. **Each step fixes a weakness I can see in the step before it.**
 
-The training text is Arabic, and every model is written without machine learning libraries until the roadmap reaches neural networks.
-
-## How it works
+> [!NOTE]
+> The two models here today count words. The neural network starts at step 5 of the [roadmap](#roadmap).
 
 ```mermaid
 flowchart LR
-    A[Arabic text] --> B[Split into words]
-    B --> C[Count what follows]
-    C --> D[Turn counts into probabilities]
-    D --> E[Pick the next word]
-    E -->|add it and repeat| D
+    A["Arabic text"] --> B["<b>Split</b><br>into words"]
+    B --> C["<b>Count</b><br>what comes next"]
+    C --> D["<b>Convert</b><br>to probabilities"]
+    D --> E["<b>Pick</b><br>the next word"]
+    E -- "add it and repeat" --> D
+    style A fill:#ffc933,stroke:#ffc933,color:#141a3a
+    style B fill:#1f2b6b,stroke:#1f2b6b,color:#ffffff
+    style C fill:#1f2b6b,stroke:#1f2b6b,color:#ffffff
+    style D fill:#1f2b6b,stroke:#1f2b6b,color:#ffffff
+    style E fill:#ff5470,stroke:#ff5470,color:#2b0009
 ```
 
-| Function | What it does |
-|---|---|
-| `train` | Counts which words follow each context |
-| `probs` | Turns the counts into probabilities, adjusted by temperature |
-| `generate` | Picks a word, adds it, and asks again from the new ending |
-
-**Example.** In `القهوة مرة القهوة طيبة القهوة مرة`, the word `القهوة` is followed by `مرة` twice and `طيبة` once:
-
-| Temperature | مرة | طيبة | Effect |
-|---|---|---|---|
-| 0.5 | 80% | 20% | Favours the likely word |
-| 1 | 67% | 33% | Follows the counts |
-| 2 | 59% | 41% | Gives rarer words more chance |
-
-## Run it
+## Quick start
 
 You need Python 3. There is nothing to install.
 
@@ -48,70 +57,122 @@ python bigram.py
 python trigram.py
 ```
 
-Each script trains on `data.txt` and prints one sample at three temperatures. The output changes on every run because the next word is picked at random. To try your own text, replace the contents of `data.txt` and put spaces around the full stops.
+Each script trains on `data.txt` and prints a sample at three temperatures. The next word is picked at random, so every run is different.
+
+> [!TIP]
+> To train on your own text, replace the contents of `data.txt`. Put a space before each full stop so the model learns where sentences end.
+
+<details>
+<summary><b>What the three functions do</b></summary>
+<br>
+
+| Function | What it does |
+|---|---|
+| `train` | Counts which words follow each context |
+| `probs` | Turns the counts into probabilities, adjusted by temperature |
+| `generate` | Picks a word, adds it, and asks again from the new ending |
+
+</details>
+
+<details>
+<summary><b>How temperature changes the choice</b></summary>
+<br>
+
+In `القهوة مرة القهوة طيبة القهوة مرة`, the word `القهوة` is followed by `مرة` twice and by `طيبة` once.
+
+| Temperature | مرة | طيبة | Effect |
+|:---:|:---:|:---:|---|
+| 0.5 | 80% | 20% | Favours the likely word |
+| 1 | 67% | 33% | Follows the counts |
+| 2 | 59% | 41% | Gives rarer words more chance |
+
+</details>
 
 ## Results
 
-Samples at temperature 1:
+Both samples were generated at temperature 1.
 
-| Model | Sees | Sample |
-|---|---|---|
-| Bigram | last word | في السوق مع أمها السوق كان بعيدا في المطبخ . بعد الخبز اليوم أطيب من القهوة اليوم أطيب من القهوة في السوق القديم |
-| Trigram | last 2 words | في الصباح تشرب سلمى القهوة مع أخيها . في المساء تجلس سلمى مع أمها في المطبخ . القهوة ساخنة و الليل هادئ |
+<table>
+<tr>
+<th width="50%">Bigram: sees the last word</th>
+<th width="50%">Trigram: sees the last two words</th>
+</tr>
+<tr>
+<td dir="rtl" align="right">في السوق مع أمها السوق كان بعيدا في المطبخ . بعد الخبز اليوم أطيب من القهوة اليوم أطيب من القهوة في السوق القديم</td>
+<td dir="rtl" align="right">في الصباح تشرب سلمى القهوة مع أخيها . في المساء تجلس سلمى مع أمها في المطبخ . القهوة ساخنة و الليل هادئ</td>
+</tr>
+<tr>
+<td>Each pair of words fits, but the sentence loses its way.</td>
+<td>Reads better, partly because it copies longer pieces of the text.</td>
+</tr>
+</table>
 
-The trigram reads better, but part of the reason is that it copies. The training text has only 197 tokens, so a longer context often leaves just one possible next word:
+**Why does it copy?** The training text has only 197 tokens. The longer the context, the more often just one next word is possible:
 
-| Context | Contexts with only one possible next word |
-|---|---|
-| 1 word | 47% |
-| 2 words | 79% |
-| 4 words | 100%, so it can only repeat the text |
+<p align="center">
+  <img src="assets/copying.png" alt="Bar chart of contexts with only one possible next word: 47% with one word, 79% with two words, 100% with four words" width="85%">
+</p>
 
-**What I learned:** a longer context makes the text more coherent, but counting then needs far more data. A neural network can learn that words are similar instead of memorising exact sequences, which is why the roadmap goes there.
+> [!IMPORTANT]
+> **What I learned:** a longer context makes the text more coherent, but counting then needs far more data. A neural network can learn that words are similar instead of memorising exact sequences. That is where this project is going.
 
 ## Roadmap
 
-| # | Step | What it adds | Status |
-|---|---|---|---|
-| 1 | Bigram model | Next word from the last word | ✅ Done |
-| 2 | Trigram model | Two words of context | ✅ Done |
-| 3 | More data and a score | A larger Arabic text, a held-out test set, and a number to compare models | ⏭️ Next |
-| 4 | Tokenizer | Pieces of words (BPE) instead of splitting on spaces | Planned |
-| 5 | Neural bigram | The same task, learned with gradient descent | Planned |
-| 6 | Embeddings | Similar words get similar vectors, with a longer context | Planned |
-| 7 | Self-attention | The model chooses which earlier tokens matter | Planned |
-| 8 | Tiny GPT | Transformer blocks trained together on Arabic text | Planned |
+<table>
+<tr><th>Step</th><th align="left">Build</th><th align="left">What it adds</th><th>Status</th></tr>
+<tr><td colspan="4"><b>Count</b></td></tr>
+<tr><td align="center">1</td><td><a href="bigram.py">Bigram model</a></td><td>Predicts the next word from the last word</td><td align="center">✅ Done</td></tr>
+<tr><td align="center">2</td><td><a href="trigram.py">Trigram model</a></td><td>Uses two words of context</td><td align="center">✅ Done</td></tr>
+<tr><td colspan="4"><b>Measure</b></td></tr>
+<tr><td align="center">3</td><td>More data and a score</td><td>A larger Arabic text, a held-out test set, and a number to compare models</td><td align="center">⏭️ Next</td></tr>
+<tr><td align="center">4</td><td>Tokenizer</td><td>Pieces of words (BPE) instead of splitting on spaces</td><td align="center">Planned</td></tr>
+<tr><td colspan="4"><b>Learn</b></td></tr>
+<tr><td align="center">5</td><td>Neural bigram</td><td>The same task, learned with gradient descent</td><td align="center">Planned</td></tr>
+<tr><td align="center">6</td><td>Embeddings</td><td>Similar words get similar vectors, with a longer context</td><td align="center">Planned</td></tr>
+<tr><td colspan="4"><b>Attend</b></td></tr>
+<tr><td align="center">7</td><td>Self-attention</td><td>The model chooses which earlier tokens matter</td><td align="center">Planned</td></tr>
+<tr><td align="center">8</td><td>Tiny GPT</td><td>Transformer blocks trained together on Arabic text</td><td align="center">Planned</td></tr>
+</table>
 
-## Project structure
+<details>
+<summary><b>Project structure</b></summary>
+<br>
 
 ```text
 arabic-tiny-gpt/
 ├── bigram.py    # step 1: context of one word
 ├── trigram.py   # step 2: context of two words
-└── data.txt     # small Arabic training text
+├── data.txt     # small Arabic training text
+└── assets/      # images for this page
 ```
 
-## Known limits
+</details>
+
+<details>
+<summary><b>Known limits</b></summary>
+<br>
 
 - It continues text. It can't answer questions or hold a conversation.
 - It stops when it reaches a context it never saw in training.
 - Temperature must be above 0.
 - The training text is tiny, so the samples show the method, not good Arabic writing.
 
+</details>
+
 ## بالعربي
 
-<div dir="rtl">
+<div dir="rtl" align="right">
 
 مشروع بتعلّم فيه كيف بتشتغل نماذج اللغة، وببنيها بإيدي خطوة خطوة: من نموذج بيعدّ الكلمات لحد GPT صغير بالعربي.
 
-**شو خلص:** نموذج بيتوقع الكلمة الجاية من آخر كلمة، ونموذج ثاني بيتوقعها من آخر كلمتين.
-
-**شو تعلمت:** كل ما كبر الـ context صار الكلام مترابط أكثر، بس النموذج بيبدأ ينسخ النص إذا كانت البيانات قليلة.
-
-**الخطوة الجاية:** نص عربي أكبر، وطريقة تقيس جودة كل نموذج برقم.
+<table>
+<tr><td><b>شو خلص</b></td><td>نموذج بيتوقع الكلمة الجاية من آخر كلمة، ونموذج ثاني بيتوقعها من آخر كلمتين.</td></tr>
+<tr><td><b>شو تعلمت</b></td><td>كل ما كبر السياق صار الكلام مترابط أكثر، بس النموذج بيبدأ ينسخ النص إذا كانت البيانات قليلة.</td></tr>
+<tr><td><b>الخطوة الجاية</b></td><td>نص عربي أكبر، وطريقة تقيس جودة كل نموذج برقم.</td></tr>
+</table>
 
 </div>
 
-## Author
+<br>
 
-Built by [Sfditala](https://github.com/Sfditala) while learning AI engineering.
+<p align="center">Built by <a href="https://github.com/Sfditala"><b>Sfditala</b></a> while learning AI engineering.</p>
