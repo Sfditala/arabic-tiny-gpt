@@ -1,20 +1,20 @@
 import random
 from collections import Counter, defaultdict
+from pathlib import Path
 
 
+# زي bigram.py، بس المفتاح آخر كلمتين مع بعض (tuple) بدل كلمة وحدة
 def train(text):
     words = text.split()
     counts = defaultdict(Counter)
-    # تعديل 1: - 2 بدل - 1، لأننا بنحتاج كلمتين + الكلمة اللي بعدهم
     for i in range(len(words) - 2):
-        # تعديل 2: المفتاح صار كلمتين مع بعض (tuple) بدل كلمة وحدة
         key = (words[i], words[i + 1])
         next_word = words[i + 2]
         counts[key][next_word] += 1
     return counts
 
 
-# تعديل 3: غيّرت الاسم من word إلى key، والحساب نفسه ما تغيّر
+# بتحوّل الأعداد لاحتمالات مجموعها 1، والحرارة بتغيّر الفرق بينها
 def probs(counts, key, temperature=1.0):
     scaled = {}
     for next_word, count in counts[key].items():
@@ -24,12 +24,10 @@ def probs(counts, key, temperature=1.0):
     return {next_word: value / total for next_word, value in scaled.items()}
 
 
+# start كلمتين، وكل مرة بنسأل عن آخر كلمتين
 def generate(counts, start, length=20, temperature=1.0):
-    # تعديل 4: start صار كلمتين، فبنحوّله لقائمة فيها الكلمتين
     out = list(start)
-    # تعديل 5: - 2 لأننا بادئين بكلمتين
     for _ in range(length - 2):
-        # تعديل 6: آخر كلمتين بدل آخر كلمة
         key = tuple(out[-2:])
         p = probs(counts, key, temperature)
         if not p:
@@ -39,12 +37,10 @@ def generate(counts, start, length=20, temperature=1.0):
     return " ".join(out)
 
 
-text = open("data.txt", encoding="utf-8").read()
+text = Path(__file__).with_name("data.txt").read_text(encoding="utf-8")
 counts = train(text)
 
-# تعديل 7: البداية أول كلمتين بالنص
 start = text.split()[:2]
-print(counts[("القهوة", "مع")])
 
 for t in [0.3, 1, 2]:
     print(f"\nحرارة {t}:")
