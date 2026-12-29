@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="30" viewBox="0 0 156 30" role="img" aria-label="Language: Arabic">
+  <rect width="90" height="30" fill="#1f2b6b"/>
+  <rect x="90" width="66" height="30" fill="#ffc933"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">
+    <text x="45" y="20" fill="#ffffff">Language</text>
+    <text x="123" y="20" fill="#141a3a">Arabic</text>
+  </g>
+</svg>

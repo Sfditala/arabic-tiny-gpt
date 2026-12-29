@@ -4,10 +4,10 @@
 
 <br><br>
 
-<img src="https://img.shields.io/badge/Python-3-ffc933?style=for-the-badge&logo=python&logoColor=white&labelColor=1f2b6b" alt="Python 3">
-<img src="https://img.shields.io/badge/dependencies-none-ffc933?style=for-the-badge&labelColor=1f2b6b" alt="No dependencies">
-<img src="https://img.shields.io/badge/roadmap-2_of_8-ff5470?style=for-the-badge&labelColor=1f2b6b" alt="Roadmap: 2 of 8 steps done">
-<img src="https://img.shields.io/badge/language-Arabic-ffc933?style=for-the-badge&labelColor=1f2b6b" alt="Language: Arabic">
+<img src="assets/badge-python.svg" alt="Python 3">
+<img src="assets/badge-dependencies.svg" alt="No dependencies">
+<img src="assets/badge-roadmap.svg" alt="Roadmap: 2 of 8 steps done">
+<img src="assets/badge-language.svg" alt="Language: Arabic">
 
 <h3>
 

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="188" height="30" viewBox="0 0 188 30" role="img" aria-label="Roadmap: 2 of 8 steps">
+  <rect width="84" height="30" fill="#1f2b6b"/>
+  <rect x="84" width="104" height="30" fill="#ff5470"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">
+    <text x="42" y="20" fill="#ffffff">Roadmap</text>
+    <text x="136" y="20" fill="#2b0009">2 of 8 steps</text>
+  </g>
+</svg>
