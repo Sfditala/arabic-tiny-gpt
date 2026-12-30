@@ -34,10 +34,12 @@ def generate(counts, start, length=20, temperature=1.0):
     return " ".join(out)
 
 
-text = Path(__file__).with_name("data.txt").read_text(encoding="utf-8")
-counts = train(text)
+# بيشتغل بس لما نشغّل الملف مباشرة، مش لما ملف ثاني يستورده
+if __name__ == "__main__":
+    text = Path(__file__).with_name("data.txt").read_text(encoding="utf-8")
+    counts = train(text)
 
-start = text.split()[0]
-for t in [0.3, 1, 2]:
-    print(f"\nحرارة {t}:")
-    print(generate(counts, start, length=25, temperature=t))
+    start = text.split()[0]
+    for t in [0.3, 1, 2]:
+        print(f"\nحرارة {t}:")
+        print(generate(counts, start, length=25, temperature=t))

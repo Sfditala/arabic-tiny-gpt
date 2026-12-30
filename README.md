@@ -48,7 +48,7 @@ flowchart LR
 
 ## Quick start
 
-You need Python 3. There is nothing to install.
+You need Python 3. The models need nothing else installed.
 
 ```bash
 git clone https://github.com/Sfditala/arabic-tiny-gpt.git
@@ -87,6 +87,19 @@ In `القهوة مرة القهوة طيبة القهوة مرة`, the word `ا
 | 2 | 59% | 41% | Gives rarer words more chance |
 
 </details>
+
+## The service (in progress)
+
+I'm turning the models into a small AI system: an API first, then tools, RAG, agents, evals and MCP. The scope is in the [PRD](docs/prd.md).
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate          # Windows. On Mac or Linux: source .venv/bin/activate
+pip install -r requirements.txt
+fastapi dev api.py
+```
+
+Then open `http://127.0.0.1:8000/docs`. Run the checks with `python -m pytest`.
 
 ## Results
 
@@ -143,6 +156,9 @@ arabic-tiny-gpt/
 ├── bigram.py    # step 1: context of one word
 ├── trigram.py   # step 2: context of two words
 ├── data.txt     # small Arabic training text
+├── api.py       # FastAPI service around the models (in progress)
+├── tests/       # pytest checks
+├── docs/        # PRD and day-by-day build plan
 └── assets/      # images for this page
 ```
 
